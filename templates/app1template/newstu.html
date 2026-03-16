@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h2>students</h2>
+    <table border="2" cellpadding="3">
+        <tr>
+            <th>stu id</th>
+            <th>stu name</th>
+            <th>stu mbl</th>
+            <th>stu email</th>
+            <th>stu class</th>
+            <th>stu pic</th>
+            <th>stu cer</th>
+            <th>stu update</th>
+            <th>stu delete</th>
+        </tr>
+        {% for x in data %}
+        <tr>
+            <td>{{x.stu_id}}</td>
+            <td>{{x.stu_name}}</td>
+            <td>{{x.stu_mbl}}</td>
+            <td>{{x.stu_email}}</td>
+            <td>{{x.stu_class}}</td>
+            <td>
+                <img src="{{ x.stu_pic.url}}" width="50" height="50">
+            </td>
+            <td><a href="{{ x.stu_cer.url }}">download</a></td>
+            <td><a href="{% url 'stu_update' x.id %}">update</a></td>
+            <td><a href="{% url 'delete_stu' x.id %}" onclick="return confirm('Are you sure?')">delete</a></td>
+
+        </tr>
+        {% endfor %}
+    </table>
+    <a href="{% url 'stud_form' %}">Add new stu</a>
+</body>
+
+</html>

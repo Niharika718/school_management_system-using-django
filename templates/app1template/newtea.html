@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <table border="2" cellpadding="3">
+        <tr>
+            <th>tea id</th>
+            <th>tea name</th>
+            <th>tea mbl</th>
+            <th>tea email</th>
+            <th>tea age</th>
+            <th>tea pic</th>
+            <th>tea cer</th>
+            <th>tea update</th>
+            <th>tea delete</th>
+        </tr>
+        {% for x in data %}
+        <tr>
+            <td>{{x.tea_id}}</td>
+            <td>{{x.tea_name}}</td>
+            <td>{{x.tea_mbl}}</td>
+            <td>{{x.tea_email}}</td>
+            <td>{{x.tea_age}}</td>
+            <td>
+                <img src="{{ x.tea_pic.url}}" width="50" height="50">
+            </td>
+            <td><a href="{{ x.tea_cer.url }}">download</a></td>
+            <td><a href="{% url 'tea_update' x.id %}">update</a></td>
+            <td><a href="{% url 'delete_tea' x.id %}" onclick="return confirm('Are you sure?')">delete</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</body>
+
+</html>
